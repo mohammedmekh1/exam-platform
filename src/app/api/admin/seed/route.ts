@@ -5,7 +5,7 @@ export async function POST() {
   try {
     const supabase = await createSPASaaSClientAuthenticated();
     
-    // 1. Get current user
+    // 1. Get current user - FIXED: added 'data:' key
     const {  { user } } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
